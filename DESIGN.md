@@ -419,7 +419,7 @@ Use `x-zsd.motion.duration-base` for project-card transitions.
 Use a slow Dither animation behind the hero text.
 Use a reversible fade on the carousel wrapper and keep its slow rotation.
 Move a red segment around the figure-eight on the first-visit loading screen.
-Use slow, non-interactive red Scanner lines behind selected work.
+Keep diagonal Scanner lines red across selected work. Move only their brighter highlight; keep line geometry static.
 
 Use `x-zsd.motion.artwork-expansion` for expansion and return.
 Keep natural scrolling without pinned sections.

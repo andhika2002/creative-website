@@ -37,6 +37,8 @@
 @media (max-width: 767px) { .artwork-browse { position: relative; right: auto; bottom: auto; width: fit-content; margin: 0 24px 24px auto; } }
 .artwork-copy h2 { font-size: clamp(28px, 3vw, 44px); overflow-wrap: anywhere; }
 .artwork-copy p { line-height: 1.6; }
+.artwork-copy .artwork-status { text-transform: uppercase; letter-spacing: .08em; margin-bottom: 28px; }
+.artwork-personal-note { color: var(--zsd-colors-on-surface-muted); margin-top: 28px; }
 .artwork-status, .artwork-copy dt { color: var(--zsd-colors-on-surface-muted); font-size: 12px; }
 .artwork-copy dl { margin: 32px 0; }
 .artwork-copy dl div { margin: 20px 0; }

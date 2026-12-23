@@ -3,7 +3,7 @@ import './ArtworkDialog.css';
 import ArtworkViewer from './ArtworkViewer';
 import { flushSync } from 'react-dom';
 
-export default function ArtworkDialog({ project, onClose, onBrowse, count }) {
+export default function ArtworkDialog({ project, onClose, onBrowse, count, index }) {
   const dialog = useRef(null);
   const image = useRef(null);
   const closing = useRef(false);
@@ -23,7 +23,7 @@ export default function ArtworkDialog({ project, onClose, onBrowse, count }) {
     const opener = document.activeElement;
     const node = dialog.current;
     const overflow = document.body.style.overflow;
-    origin.current = document.querySelector(`[data-cc-index="${Number(project.id) - 1}"] .circular-carousel__photo`);
+    origin.current = document.querySelector(`[data-cc-index="${index}"] .circular-carousel__photo`);
     node.showModal();
     document.body.style.overflow = 'hidden';
     const source = origin.current?.getBoundingClientRect();
@@ -38,9 +38,9 @@ export default function ArtworkDialog({ project, onClose, onBrowse, count }) {
   }, []);
   useLayoutEffect(() => {
     setFailed(false);
-    origin.current = document.querySelector(`[data-cc-index="${Number(project.id) - 1}"] .circular-carousel__photo`);
+    origin.current = document.querySelector(`[data-cc-index="${index}"] .circular-carousel__photo`);
     dialog.current.querySelector('.artwork-copy')?.scrollTo(0, 0);
-  }, [project.id]);
+  }, [project.id, index]);
 
   async function close() {
     if (closing.current) return;
@@ -59,8 +59,8 @@ export default function ArtworkDialog({ project, onClose, onBrowse, count }) {
     <button hidden={zoomed} className="artwork-close" aria-label="Close artwork" autoFocus onClick={close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" /></svg></button>
     <div className="artwork-layout" inert={zoomed}>
       <div ref={image} className={`artwork-media${zoomed ? ' is-zoomed' : ''}`}><div className="artwork-viewport">{failed ? <p role="status">Image unavailable. Please try again later.</p> : <button className="artwork-zoom" aria-label={zoomed ? 'Zoom out artwork' : 'Zoom in artwork'} aria-pressed={zoomed} onClick={() => setZoomed(value => !value)}><img src={project.src} alt={project.alt} onError={() => setFailed(true)} /></button>}</div>{!failed && <span className="artwork-zoom-hint" aria-live="polite">{zoomed ? 'Scroll to explore · Click to zoom out' : 'Click artwork to zoom'}</span>}</div>
-      <div className="artwork-copy"><p className="eyebrow">SELECTED WORK / {project.id}</p><h2 id="artwork-title">{project.title}<span className="red">.</span></h2><p className="artwork-status">PROJECT DETAILS COMING SOON</p><p>Project description to be added.</p><dl><div><dt>Year</dt><dd>To be added</dd></div><div><dt>Medium / role</dt><dd>To be added</dd></div></dl><a href="mailto:hakeem_andhika@u.nus.edu">Get in touch ↗</a></div>
-      <nav className="artwork-browse" aria-label="Browse artworks"><button aria-label="Previous artwork" onClick={() => onBrowse(-1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg></button><span aria-live="polite">{project.id} / {String(count).padStart(2, '0')}</span><button aria-label="Next artwork" onClick={() => onBrowse(1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6" /></svg></button></nav>
+      <div className="artwork-copy"><p className="eyebrow">SELECTED WORK / {project.id}</p><h2 id="artwork-title">{project.title}<span className="red">.</span></h2><p className="artwork-status">{project.category}</p>{project.description.map((paragraph, i) => <p key={i}>{paragraph}</p>)}{project.note && <p className="artwork-personal-note">{project.note}</p>}<a href="mailto:hakeem_andhika@u.nus.edu">Get in touch ↗</a></div>
+      <nav className="artwork-browse" aria-label="Browse artworks"><button aria-label="Previous artwork" onClick={() => onBrowse(-1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg></button><span aria-live="polite">{String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}</span><button aria-label="Next artwork" onClick={() => onBrowse(1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6" /></svg></button></nav>
     </div>
     {zoomed && <ArtworkViewer project={project} onExit={() => setZoomed(false)} />}
   </dialog>;

@@ -28,6 +28,7 @@ uniform float uGlow;
 uniform float uDirection;
 uniform float uSpread;
 uniform float uBrightness;
+uniform float uAmbient;
 uniform float uVignette;
 uniform float uOpacity;
 uniform float uScanline;
@@ -136,7 +137,7 @@ void main() {
   float crowd = smoothstep(0.2, 0.55, fw);
   float halo = exp(-dist / (3.0 + uGlow * 9.0)) * (1.0 - crowd) * uGlow * lit * 1.15;
 
-  float base = 0.11 * reveal;
+  float base = uAmbient * reveal;
   float level = (base + lit * (1.0 - base)) * thread * uBrightness;
 
   vec3 tone = mix(uColor1, uColor2, smoothstep(0.05, 0.75, lit));
@@ -238,6 +239,7 @@ const Scanner = ({
   scanDirection = 'vertical',
   colorSpread = 0.7,
   brightness = 1,
+  ambient = 0.11,
   vignette = 0.3,
   scanline = true,
   scanlineIntensity = 0.5,
@@ -275,6 +277,7 @@ const Scanner = ({
     direction: DIRECTIONS[scanDirection] ?? 0,
     colorSpread: clamp(colorSpread, 0, 1),
     brightness: Math.max(0, brightness),
+    ambient: clamp(ambient, 0, 1),
     vignette: clamp(vignette, 0, 1),
     scanline: scanline ? clamp(scanlineIntensity, 0, 1) : 0,
     grain: grain ? Math.max(0, grainIntensity) : 0,
@@ -346,6 +349,7 @@ const Scanner = ({
       gl.uniform1f(u.uDirection, s.direction);
       gl.uniform1f(u.uSpread, s.colorSpread);
       gl.uniform1f(u.uBrightness, s.brightness);
+      gl.uniform1f(u.uAmbient, s.ambient);
       gl.uniform1f(u.uVignette, s.vignette);
       gl.uniform1f(u.uOpacity, s.opacity);
       gl.uniform1f(u.uScanline, s.scanline);
