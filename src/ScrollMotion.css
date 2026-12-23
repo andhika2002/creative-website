@@ -1,0 +1,8 @@
+.scroll-motion { display: contents; }
+.carousel-wrap:focus-within { opacity: 1 !important; transform: none !important; }
+/* Text and artwork stay readable if motion is disabled or scripts fail. */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-motion .hero-index, .scroll-motion .eyebrow,
+  .scroll-motion .section-caption, .scroll-motion .carousel-wrap,
+  .scroll-motion .vertical-label { opacity: 1 !important; transform: none !important; }
+}

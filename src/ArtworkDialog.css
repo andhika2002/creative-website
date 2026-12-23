@@ -1,0 +1,55 @@
+.artwork-dialog { position: fixed; inset: 0; margin: auto; width: min(1100px, 88vw); max-width: none; height: min(780px, 84dvh); max-height: none; padding: 0; border: 1px solid var(--zsd-colors-outline); border-radius: 4px; color: var(--zsd-colors-on-surface); background: var(--zsd-colors-surface); overflow: visible; box-shadow: 0 24px 100px #0009; }
+.artwork-dialog { background: linear-gradient(135deg, #ffffff12, #ffffff03 45%, #501c201a), #161616b8; backdrop-filter: blur(28px) saturate(135%); -webkit-backdrop-filter: blur(28px) saturate(135%); border-color: #ffffff30; border-radius: 16px; box-shadow: inset 0 1px 0 #ffffff24, 0 24px 100px #0008; }
+.artwork-dialog::backdrop { background: #0006; animation: artwork-backdrop 200ms ease-out; }
+.artwork-layout { display: grid; grid-template-columns: 60% 40%; height: 100%; overflow: auto; }
+.artwork-media { padding: 40px 24px; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; transform-origin: top left; }
+.artwork-media { position: relative; flex-direction: column; gap: 12px; }
+.artwork-viewport { width: 100%; height: 100%; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.artwork-zoom { display: block; width: 100%; height: 100%; border: 0; padding: 0; background: transparent; cursor: zoom-in; }
+.artwork-media img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.artwork-dialog:has(.artwork-fullscreen) { width: 100vw; height: 100dvh; border: 0; border-radius: 0; overflow: hidden; }
+.artwork-dialog:has(.artwork-fullscreen) > .artwork-layout { visibility: hidden; }
+.artwork-close[hidden] { display: none; }
+.artwork-fullscreen { position: absolute; inset: 0; background: transparent; z-index: 3; }
+.artwork-dialog { view-transition-name: artwork-glass; }
+.artwork-dialog:not(:has(.artwork-fullscreen)) .artwork-zoom img, .artwork-stage img { view-transition-name: expanded-artwork; }
+.artwork-stage img { will-change: transform; }
+::view-transition-group(artwork-glass), ::view-transition-group(expanded-artwork) { animation-duration: 440ms; animation-timing-function: cubic-bezier(.22,.75,.2,1); }
+::view-transition-old(expanded-artwork), ::view-transition-new(expanded-artwork) { height: 100%; object-fit: contain; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*) { animation-duration: 0s; } }
+.artwork-stage { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; }
+.artwork-stage:active { cursor: grabbing; }
+.artwork-stage img { width: 100%; height: 100%; object-fit: contain; user-select: none; pointer-events: none; }
+.artwork-fullscreen .artwork-close { position: absolute; float: none; margin: 0; }
+.artwork-zoom-controls { position: absolute; bottom: max(24px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); display: flex; padding: 4px; border: 1px solid #ffffff30; border-radius: 32px; background: #161616b8; backdrop-filter: blur(20px); }
+.artwork-zoom-controls button { min-width: 48px; height: 44px; padding: 0 12px; border: 0; border-radius: 24px; color: var(--zsd-colors-on-surface); background: transparent; font: inherit; cursor: pointer; }
+.artwork-zoom-controls button:hover { background: #ffffff18; }
+.artwork-zoom-controls button:disabled { opacity: .35; cursor: default; }
+.artwork-zoom-hint { flex: none; font-size: 11px; letter-spacing: .04em; color: var(--zsd-colors-on-surface-muted); }
+.artwork-copy { padding: 80px 32px 40px; overflow: auto; animation: artwork-copy 360ms ease-out both; }
+.artwork-layout { position: relative; }
+.artwork-copy { padding-bottom: 100px; }
+.artwork-browse { position: absolute; right: 32px; bottom: 20px; display: flex; align-items: center; gap: 16px; padding: 4px; border-radius: 28px; background: #161616a8; backdrop-filter: blur(16px); }
+.artwork-browse button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #ffffff26; border-radius: 50%; color: var(--zsd-colors-on-surface); background: #ffffff08; cursor: pointer; }
+.artwork-browse button:hover { background: #ffffff20; }
+.artwork-browse svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.artwork-browse span { font-size: 11px; letter-spacing: .08em; color: var(--zsd-colors-on-surface-muted); }
+@media (max-width: 767px) { .artwork-browse { position: relative; right: auto; bottom: auto; width: fit-content; margin: 0 24px 24px auto; } }
+.artwork-copy h2 { font-size: clamp(28px, 3vw, 44px); overflow-wrap: anywhere; }
+.artwork-copy p { line-height: 1.6; }
+.artwork-status, .artwork-copy dt { color: var(--zsd-colors-on-surface-muted); font-size: 12px; }
+.artwork-copy dl { margin: 32px 0; }
+.artwork-copy dl div { margin: 20px 0; }
+.artwork-copy dd { margin: 8px 0 0; }
+.artwork-copy a { display: inline-flex; align-items: center; min-height: 44px; }
+.artwork-close { position: absolute; right: 16px; top: 16px; z-index: 2; width: 44px; height: 44px; padding: 10px; display: grid; place-items: center; border-radius: 50%; color: var(--zsd-colors-on-surface); background: #ffffff0c; border: 1px solid #ffffff36; box-shadow: inset 0 1px 0 #ffffff18; backdrop-filter: blur(12px); cursor: pointer; transition: background 160ms, border-color 160ms, transform 160ms; }
+.artwork-close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.artwork-close:hover { background: #ffffff20; border-color: #ffffff70; transform: rotate(90deg); }
+.artwork-close:active { transform: scale(.94); }
+@supports not (backdrop-filter: blur(1px)) { .artwork-dialog { background: #202020f5; } }
+.artwork-dialog :focus-visible { outline: 2px solid var(--zsd-colors-focus); outline-offset: 2px; }
+.is-closing .artwork-copy, .is-closing .artwork-close { opacity: 0; transition: opacity 120ms; }
+@keyframes artwork-copy { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes artwork-backdrop { from { background: transparent; } }
+@media (max-width: 767px) { .artwork-dialog { width: 100%; height: 100dvh; border: 0; border-radius: 0; overflow: auto; } .artwork-layout { display: block; height: auto; } .artwork-media { height: 58dvh; padding: 72px 20px 16px; } .artwork-copy { padding: 24px; overflow: visible; } .artwork-close { position: sticky; float: right; margin-bottom: -56px; } }
+@media (prefers-reduced-motion: reduce) { .artwork-dialog *, .artwork-dialog::backdrop { animation: none !important; transition: none !important; } }
