@@ -28,8 +28,14 @@ export default function ArtworkViewer({ project, onExit }) {
   function update(next) {
     const { width, height } = stage.current.getBoundingClientRect();
     const scale = Math.max(1, Math.min(6, next.scale));
-    const x = Math.max(-width * (scale - 1) / 2, Math.min(width * (scale - 1) / 2, next.x));
-    const y = Math.max(-height * (scale - 1) / 2, Math.min(height * (scale - 1) / 2, next.y));
+    const img = artwork.current;
+    const fit = img?.naturalWidth ? Math.min(width / img.naturalWidth, height / img.naturalHeight) : 1;
+    const imageWidth = img?.naturalWidth ? img.naturalWidth * fit : width;
+    const imageHeight = img?.naturalHeight ? img.naturalHeight * fit : height;
+    const maxX = Math.max(0, (imageWidth * scale - width) / 2);
+    const maxY = Math.max(0, (imageHeight * scale - height) / 2);
+    const x = Math.max(-maxX, Math.min(maxX, next.x));
+    const y = Math.max(-maxY, Math.min(maxY, next.y));
     current.current = { scale, x, y }; setView(current.current); smooth();
   }
   function zoom(factor, x = 0, y = 0) {
@@ -71,7 +77,7 @@ export default function ArtworkViewer({ project, onExit }) {
     <div ref={stage} className="artwork-stage" role="region" aria-label="Artwork zoom viewer. Scroll or pinch to zoom; drag to pan. Use plus, minus, or zero to reset." tabIndex={0}
       onKeyDown={e => { if (['+', '=', '-', '0', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) { e.preventDefault(); if (e.key === '0') update({scale:1,x:0,y:0}); else if (e.key.startsWith('Arrow')) update({...current.current, x:current.current.x + (e.key === 'ArrowLeft' ? 40 : e.key === 'ArrowRight' ? -40 : 0), y:current.current.y + (e.key === 'ArrowUp' ? 40 : e.key === 'ArrowDown' ? -40 : 0)}); else zoom(e.key === '-' ? 1/1.2 : 1.2); } }}
       onPointerDown={e => { if (e.button !== 0 || points.current.size >= 2) return; e.currentTarget.setPointerCapture(e.pointerId); points.current.set(e.pointerId,{x:e.clientX,y:e.clientY}); }} onPointerMove={move} onPointerUp={e => points.current.delete(e.pointerId)} onPointerCancel={e => points.current.delete(e.pointerId)} onLostPointerCapture={e => points.current.delete(e.pointerId)}>
-      <img ref={artwork} src={project.src} alt={project.alt} draggable={false} />
+      <img ref={artwork} src={project.src} alt={project.alt} draggable={false} onLoad={() => update(current.current)} />
     </div>
     <button className="artwork-close" aria-label="Return to artwork details" onClick={onExit}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" /></svg></button>
     <div className="artwork-zoom-controls"><button aria-label="Zoom out" disabled={view.scale <= 1} onClick={() => zoom(1/1.2)}>−</button><button aria-label="Reset zoom" onClick={() => update({scale:1,x:0,y:0})}>{Math.round(view.scale * 100)}%</button><button aria-label="Zoom in" disabled={view.scale >= 6} onClick={() => zoom(1.2)}>+</button></div>
